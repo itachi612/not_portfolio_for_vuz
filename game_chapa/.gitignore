@@ -1,0 +1,4 @@
+# Local game encryption keys and player databases
+**/orbit.key
+**/orbit.db
+**/orbit.db-*
