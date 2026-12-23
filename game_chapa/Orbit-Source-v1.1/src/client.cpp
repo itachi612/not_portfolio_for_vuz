@@ -313,19 +313,31 @@ class App : public Draw {
     void result() {
         auto &s = *link;
         bool spect = s.role == 2;
-        string title = s.winner == 2        ? "Ничья"
+        bool tie = s.winner == 2;
+        string title = tie                  ? "Ничья"
                        : spect              ? "Победил " + s.names[s.winner]
                        : s.winner == s.role ? "Победа!"
                                             : "Поражение";
+        Color winnerColor = tie ? white : (s.winner == 1 ? gold : mint);
+        Color titleColor = !tie && !spect && s.winner != s.role ? pink : winnerColor;
         box(239, 131, 722, 497, panel);
         frame(239, 131, 722, 497);
         txt("РЕЗУЛЬТАТ ДУЭЛИ", 600, 174, 15, muted, 2);
-        txt(title, 600, 219, 43, mint, 2);
+        txt(title, 600, 219, 43, titleColor, 2, 650);
         for (int i = 0; i < 2; ++i) {
             int x = 430 + i * 340;
-            ship(x, 328, 1.3, i ? gold : mint);
-            txt(s.names[i], x, 377, 20, white, 2);
-            txt(to_string(s.points[i]) + " очк.", x, 415, 22, i ? gold : mint, 2);
+            Color c = i ? gold : mint;
+            bool won = s.winner == i;
+            box(x - 151, 287, 302, 170, ink);
+            if (won) {
+                box(x - 151, 287, 302, 170, c, 24);
+                box(x - 151, 287, 302, 3, c);
+                txt("ПОБЕДИТЕЛЬ", x, 301, 14, c, 2);
+            }
+            frame(x - 151, 287, 302, 170, won ? c : line);
+            ship(x, 350, 1.3, c);
+            txt(s.names[i], x, 392, 20, won ? c : white, 2, 278);
+            txt(to_string(s.points[i]) + " очк.", x, 421, 22, won ? c : white, 2);
         }
         txt(s.reason == 2 ? "Ранний выход: без записи в рейтинг"
             : s.reason    ? "Соперник покинул матч"
