@@ -243,11 +243,19 @@ class App : public Draw {
         frame(x - 1, y - 66, 362, 611, c);
         txt(s.names[i] + (i == s.role ? "  /  ВЫ" : ""), x + 12, y - 49, 17, c, 0, 247);
         txt(to_string(p.score(m.tick)), x + 344, y - 49, 17, white, 1);
-        for (int k = 0; k < 3; k++)
-            box(x + 12 + 30 * k, y - 19, 25, 6, p.hp > k ? pink : line);
-        txt("ЩИТ", x + 138, y - 24, 12, muted);
-        box(x + 190, y - 19, 155, 6, line);
-        box(x + 190, y - 19, 155 * (420 - p.cool) / 420, 6, p.cool ? violet : c);
+        const int hp = std::clamp(p.hp, 0, 3);
+        txt("HP " + to_string(hp) + "/3", x + 12, y - 25, 13, hp <= 1 ? pink : white);
+        for (int k = 0; k < 3; ++k) {
+            int hx = x + 69 + 19 * k;
+            frame(hx, y - 20, 15, 8, k < hp ? pink : line);
+            if (k < hp)
+                box(hx + 2, y - 18, 11, 4, pink);
+        }
+        const int percent = 100 * (420 - std::clamp(p.cool, 0, 420)) / 420;
+        const Color charge = p.shield ? mint : (p.cool ? violet : c);
+        txt("ЩИТ " + to_string(percent) + "%", x + 145, y - 25, 12, charge);
+        frame(x + 230, y - 21, 115, 10, line);
+        box(x + 232, y - 19, 111 * percent / 100, 6, charge);
         box(x, y, 360, 480, ink);
         SDL_Rect clip{x, y, 360, 480};
         SDL_RenderSetClipRect(g, &clip);
