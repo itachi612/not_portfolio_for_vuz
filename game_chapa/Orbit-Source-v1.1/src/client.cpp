@@ -211,9 +211,19 @@ class App : public Draw {
             for (int i = 0; i < int(s.scores.size()); i++) {
                 auto &p = s.scores[i];
                 int y = 287 + i * 39;
+                bool mine = p.name == s.me.name;
                 box(59, y - 6, 711, 34, i % 2 ? panel : ink);
-                txt(to_string(i + 1), 74, y, 16, gold);
-                txt(p.name, 145, y, 16, p.name == s.me.name ? mint : white);
+                if (mine) {
+                    box(59, y - 6, 711, 34, mint, 18);
+                    box(59, y - 6, 3, 34, mint);
+                }
+                constexpr Color medals[] = {gold, 0xc9d2e3, 0xe6a681};
+                if (i < 3) {
+                    circle(89, y + 10, 13, medals[i]);
+                    txt(to_string(i + 1), 89, y + 2, 15, ink, 2);
+                } else
+                    txt(to_string(i + 1), 89, y + 2, 15, muted, 2);
+                txt(p.name, 145, y, 16, mine ? mint : white);
                 txt(to_string(p.games), 462, y, 16);
                 txt(to_string(p.wins), 549, y, 16);
                 txt(to_string(p.best), 690, y, 16, mint);
