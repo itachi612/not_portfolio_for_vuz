@@ -75,8 +75,12 @@ class App : public Draw {
             toggle();
     }
     void toggle() {
-        fullscreen = !fullscreen;
-        SDL_SetWindowFullscreen(win, fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0);
+        const bool requested = !fullscreen;
+        if (SDL_SetWindowFullscreen(win, requested ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0) != 0) {
+            warn("Не удалось переключить режим окна");
+            return;
+        }
+        fullscreen = requested;
     }
     void landing() {
         meteor(565, 155 + std::sin(time) * 9, 28, 2, true);
@@ -412,7 +416,8 @@ class App : public Draw {
     void keyDown(SDL_KeyboardEvent e) {
         auto k = e.keysym.sym;
         if (k == SDLK_F11) {
-            toggle();
+            if (!e.repeat)
+                toggle();
             return;
         }
         if (k == SDLK_ESCAPE) {
