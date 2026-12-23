@@ -188,7 +188,7 @@ class App : public Draw {
             for (int i = 0; i < 5 && page * 5 + i < int(s.rooms.size()); i++) {
                 auto &r = s.rooms[page * 5 + i];
                 int y = 361 + 63 * i;
-                box(59, y, 711, 55, 0x0d152c);
+                box(59, y, 711, 55, ink);
                 txt("#" + to_string(r.id), 70, y + 18, 15, violet);
                 txt(r.a + (r.b == "-" ? "  /  ожидание" : "  vs  " + r.b), 135, y + 17, 16, white, 0, 333);
                 txt("Зр.: " + to_string(r.watchers), 478, y + 20, 13, muted);
@@ -248,7 +248,7 @@ class App : public Draw {
         txt("ЩИТ", x + 138, y - 24, 12, muted);
         box(x + 190, y - 19, 155, 6, line);
         box(x + 190, y - 19, 155 * (420 - p.cool) / 420, 6, p.cool ? violet : c);
-        box(x, y, 360, 480, 0x070d20);
+        box(x, y, 360, 480, ink);
         SDL_Rect clip{x, y, 360, 480};
         SDL_RenderSetClipRect(g, &clip);
         stars(x, y, 360, 480, 3, 22);

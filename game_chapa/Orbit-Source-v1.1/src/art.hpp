@@ -8,8 +8,8 @@
 #include <tuple>
 
 using Color = unsigned;
-constexpr Color ink = 0x080d20, panel = 0x121c36, line = 0x273753, muted = 0x99aacc, white = 0xf5f8ff,
-                mint = 0x58f2cd, pink = 0xff776a, gold = 0xffcf70, violet = 0x9388ff;
+constexpr Color ink = 0x120e22, panel = 0x21182f, line = 0x4d3c65, muted = 0xc3b5d6, white = 0xf9f5ff,
+                mint = 0x53ead5, pink = 0xff8d96, gold = 0xffce73, violet = 0xb69bff;
 constexpr int width = 1200, height = 760;
 using Pt = SDL_FPoint;
 inline SDL_Color rgb(Color c, int a = 255) { return {Byte(c >> 16), Byte(c >> 8), Byte(c), Byte(a)}; }
@@ -207,9 +207,9 @@ struct Draw {
                 double cloud = std::exp(-std::hypot(x - 500., y - 250.) / 360);
                 double band = std::sin(y * .19 + std::sin(x * .01) * 4 + std::sin((x + y) * .043)) * .5 + .5;
                 double depth = d < 620 ? (.18 + .82 * std::pow(d / 620, 19)) * (.76 + band * .24) : 1;
-                int r = int(6 + depth * (25 * cloud + 52 * glow + 64 * halo)),
-                    g0 = int(9 + depth * (15 * cloud + 58 * glow + 107 * halo)),
-                    b = int(24 + depth * (57 * cloud + 123 * glow + 32 * halo));
+                int r = int(16 + depth * (56 * cloud + 45 * glow + 22 * halo)),
+                    g0 = int(8 + depth * (15 * cloud + 46 * glow + 121 * halo)),
+                    b = int(27 + depth * (68 * cloud + 94 * glow + 48 * halo));
                 data[y * width + x] = 0xff000000 | (r << 16) | (g0 << 8) | b;
             }
         sky = SDL_CreateTexture(g, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STATIC, width, height);
