@@ -271,9 +271,12 @@ class App : public Draw {
             if (!r.type)
                 meteor(xx, yy, r.r, r.x * .07f);
             else if (!(r.taken & (1 << i))) {
-                circle(int(xx), int(yy), 18, mint, 30);
-                tri({xx - 9, yy}, {xx, yy - 13}, {xx, yy + 13}, white);
-                tri({xx + 9, yy}, {xx, yy - 13}, {xx, yy + 13}, mint);
+                // Spin the facets; keep the outer glow centred on the pickup.
+                float facet = 5.f + 4.f * std::abs(std::cos(time * 3.f + r.x));
+                circle(int(xx), int(yy), 17, mint, 32);
+                tri({xx - facet, yy}, {xx, yy - 12}, {xx, yy + 12}, white);
+                tri({xx + facet, yy}, {xx, yy - 12}, {xx, yy + 12}, mint);
+                stroke(int(xx - facet), int(yy), int(xx + facet), int(yy), violet, 170);
             }
         }
         float xx = x + p.x, yy = y + p.y;
