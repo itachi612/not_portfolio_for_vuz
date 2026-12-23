@@ -110,6 +110,7 @@ class App : public Draw {
             link.reset();
             focus = 1;
         }
+        txt("Tab / Shift+Tab: выбор поля", 936, 628, 13, muted, 2);
         txt("Для игры на этом ПК сначала запустите сервер.", 938, 680, 14, muted, 2);
     }
     void chat(int x, int y, int w, int h) {
@@ -396,8 +397,11 @@ class App : public Draw {
                 link->ended = false;
             return;
         }
-        if (k == SDLK_TAB && (!link || !link->logged))
-            focus = (focus + 1) % 3;
+        if (k == SDLK_TAB && (!link || !link->logged)) {
+            const bool backwards = (e.keysym.mod & KMOD_SHIFT) != 0;
+            focus = focus < 0 ? (backwards ? 2 : 0) : (focus + (backwards ? 2 : 1)) % 3;
+            return;
+        }
         if (k == SDLK_BACKSPACE && focus >= 0)
             popUtf(fields[focus]);
         if (k == SDLK_RETURN || k == SDLK_KP_ENTER) {
