@@ -6,7 +6,7 @@ class App : public Draw {
     string fields[4] = {"127.0.0.1", "", "", ""};
     int focus = 1, tab = 0, page = 0, port = 42042;
     bool registering = true, fullscreen = false;
-    int64_t noticeUntil = 0;
+    int64_t noticeUntil = 0, surrenderUntil = 0;
     string notice;
     int prevRoom = 0, oldTick = 0, oldHp = 3, oldStars = 0;
     void warn(string s) {
@@ -345,8 +345,17 @@ class App : public Draw {
             txt("Кристалл +75   •   жизнь +50", 822, 582, 15, muted);
             txt("Уклоняйтесь от метеоритов.", 822, 605, 14, muted);
         }
-        if (button(s.role == 2 || !s.playing ? "В лобби" : "Сдаться и выйти", 806, 645, 356, 51, 0, 16))
-            s.sendText("LEAVE");
+        const bool competing = s.role != 2 && s.playing;
+        const bool confirming = competing && nowMs() < surrenderUntil;
+        if (button(!competing ? "В лобби" : confirming ? "Подтвердить сдачу" : "Сдаться и выйти",
+                   806, 645, 356, 51, confirming ? pink : 0, 16)) {
+            if (competing && !confirming)
+                surrenderUntil = nowMs() + 3000;
+            else {
+                surrenderUntil = 0;
+                s.sendText("LEAVE");
+            }
+        }
     }
     void result() {
         auto &s = *link;
@@ -391,6 +400,7 @@ class App : public Draw {
             return;
         }
         if (k == SDLK_ESCAPE) {
+            surrenderUntil = 0;
             if (focus >= 0)
                 focus = -1;
             else if (link && link->ended)
@@ -459,6 +469,7 @@ class App : public Draw {
         }
         if (s.room != prevRoom) {
             prevRoom = s.room;
+            surrenderUntil = 0;
             fields[3].clear();
             focus = -1;
             oldTick = -181;
