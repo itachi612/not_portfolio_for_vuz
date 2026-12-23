@@ -319,8 +319,14 @@ class App : public Draw {
         chat(806, 85, 356, 411);
         box(806, 508, 356, 125, panel);
         txt(s.role == 2 ? "ЗРИТЕЛЬ" : "КОМНАТА #" + to_string(s.room), 822, 525, 15, mint);
-        txt(s.playing ? to_string(60 - std::max(0, s.game.tick) / 60) + " с" : "Ожидание", 1141, 525, 17,
-            gold, 1);
+        const int remaining = std::clamp(Game::limit - s.game.tick, 0, Game::limit);
+        const int seconds = (remaining + 59) / 60;
+        const Color timerColor = seconds <= 10 ? pink : gold;
+        txt(s.playing ? to_string(seconds) + " с" : "Ожидание", 1141, 525, 17, timerColor, 1);
+        if (s.playing) {
+            box(822, 547, 319, 3, line);
+            box(822, 547, 319 * remaining / Game::limit, 3, timerColor);
+        }
         txt("WASD / стрелки   •   пробел: щит", 822, 555, 15, white);
         txt("Кристалл +75   •   жизнь +50", 822, 582, 15, muted);
         txt("Уклоняйтесь от метеоритов.", 822, 605, 14, muted);
