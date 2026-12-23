@@ -233,7 +233,14 @@ struct Draw {
     }
     void ship(float x, float y, float s, Color c) {
         auto f = [&](float a, float b) { return Pt{x + a * s, y + b * s}; };
-        tri(f(-5, 8), f(5, 8), f(0, 24 + 4 * std::sin(time * 29)), c, 110);
+        const float pulse = 0.5f + 0.5f * std::sin(time * 12);
+        // Keep the hull silhouette sharp: all bloom is painted behind it.
+        circle(int(x), int(y + 3 * s), int(20 * s), c, 12);
+        circle(int(x), int(y + 3 * s), int(16 * s), c, 20);
+        for (int d : {-1, 1})
+            tri(f(d * 8 - 3, 8), f(d * 8 + 3, 8), f(d * 8, 17 + 3 * pulse), c, 120);
+        tri(f(-7, 8), f(7, 8), f(0, 27 + 4 * pulse), c, 65);
+        tri(f(-5, 8), f(5, 8), f(0, 23 + 4 * pulse), c, 175);
         tri(f(-3, 8), f(3, 8), f(0, 19), white);
         for (int d : {-1, 1}) {
             tri(f(0, -16), f(d * 15, 12), f(0, 7), c);
