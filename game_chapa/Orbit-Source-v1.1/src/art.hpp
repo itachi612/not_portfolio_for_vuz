@@ -265,8 +265,15 @@ struct Draw {
     bool hot(int x, int y, int w, int h) { return mx >= x && mx < x + w && my >= y && my < y + h; }
     bool button(string label, int x, int y, int w, int h, Color c = 0, int size = 16) {
         bool over = hot(x, y, w, h);
-        box(x, y, w, h, c ? over ? white : c : over ? 0x334669 : 0x1d2b49);
-        frame(x, y, w, h, c ? c : over ? mint : line);
+        box(x + 2, y + 3, w, h, ink, 180);
+        box(x, y, w, h, c ? c : panel);
+        if (over)
+            box(x, y, w, h, c ? white : violet, c ? 55 : 60);
+        frame(x, y, w, h, over ? (c ? white : mint) : (c ? c : line));
+        if (over) {
+            stroke(x + 1, y + h - 3, x + w - 2, y + h - 3, c ? ink : mint, 160);
+            stroke(x + 3, y + 3, x + 3, y + h - 4, c ? ink : mint, 110);
+        }
         txt(label, x + w / 2, y + (h - size) / 2 - 1, size, c ? ink : white, 2, w - 10);
         if (over && click) {
             click = false;
