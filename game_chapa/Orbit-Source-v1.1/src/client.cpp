@@ -287,6 +287,14 @@ class App : public Draw {
         if (!p.inv || p.inv % 10 < 7)
             ship(xx, yy, 1, c);
         SDL_RenderSetClipRect(g, nullptr);
+        if (p.inv && m.tick > 0) {
+            // Fixed perimeter cue stays visible even when the hull is blinking.
+            int alpha = 45 + std::clamp(p.inv, 0, 90);
+            box(x, y, 360, 3, pink, alpha);
+            box(x, y + 477, 360, 3, pink, alpha);
+            box(x, y + 3, 3, 474, pink, alpha);
+            box(x + 357, y + 3, 3, 474, pink, alpha);
+        }
         if (m.tick < 0) {
             box(x, y, 360, 480, ink, 96);
             int beat = std::clamp((-m.tick + 59) / 60, 1, 3);
