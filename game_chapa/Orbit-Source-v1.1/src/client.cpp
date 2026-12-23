@@ -232,9 +232,15 @@ class App : public Draw {
             string titles[] = {"Первый полёт", "На орбите", "Сборщик", "Невредимый", "Ветеран"};
             string hints[] = {"Завершить матч", "Выиграть дуэль", "Собрать 3 кристалла за матч",
                               "60 секунд без урона", "Завершить 5 матчей"};
+            int unlocked = 0;
+            for (int i = 0; i < 5; ++i)
+                unlocked += (s.me.badges >> i) & 1;
+            txt("ОТКРЫТО " + to_string(unlocked) + "/5", 62, 237, 13, mint);
+            for (int i = 0; i < 5; ++i)
+                box(592 + i * 36, 241, 30, 5, i < unlocked ? mint : line);
             for (int i = 0; i < 5; i++) {
                 bool yes = s.me.badges & (1 << i);
-                int y = 243 + i * 87;
+                int y = 267 + i * 82;
                 box(59, y, 711, 79, ink);
                 circle(103, y + 39, 22, yes ? mint : line);
                 txt(to_string(i + 1), 103, y + 29, 20, yes ? ink : muted, 2);
