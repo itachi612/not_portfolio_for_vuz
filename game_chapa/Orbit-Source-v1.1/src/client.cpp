@@ -289,7 +289,13 @@ class App : public Draw {
         SDL_RenderSetClipRect(g, nullptr);
         if (m.tick < 0) {
             box(x, y, 360, 480, ink, 96);
-            txt(to_string((-m.tick + 59) / 60), x + 180, y + 185, 72, c, 2);
+            int beat = std::clamp((-m.tick + 59) / 60, 1, 3);
+            circle(x + 180, y + 220, 57, c, 32);
+            circle(x + 180, y + 220, 55, c, 165, false);
+            txt("ДО СТАРТА", x + 180, y + 137, 16, white, 2);
+            txt(to_string(beat), x + 180, y + 183, 70, c, 2);
+            for (int j = 0; j < 3; ++j)
+                box(x + 150 + j * 21, y + 295, 17, 5, j < beat ? c : line);
         }
         txt("Кристаллы: " + to_string(p.stars), x + 12, y + 501, 16, muted);
         txt(p.shield ? "БАРЬЕР"
